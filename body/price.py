@@ -7,5 +7,3 @@ def get_current_price():
     print(f"Preço atual do {SYMBOL}: {ticker['price']}")
     
     return float(ticker["price"])
-
-

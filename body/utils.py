@@ -10,7 +10,7 @@ def get_price(symbol):
     return float(ticker["price"])
 
 
-def show_last_trades(limit=5):
+def show_last_trades(limit=10):
 
     trades = client.get_my_trades(
         symbol=SYMBOL,

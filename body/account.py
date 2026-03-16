@@ -171,10 +171,12 @@ def run_once():
 
     free_quote = get_asset_free(client, quote_asset)
     part_amount = free_quote / PARTS if free_quote > 0 else 0.0
-    if part_amount < 11:
-        part_amount = 13
+    
+    if part_amount < 25 and free_quote < 35 :
+        part_amount = free_quote
+    else: part_amount = 35
 
-    print(f"[{datetime.utcnow().isoformat()}] Preço atual {symbol}: {current_price} | saldo {quote_asset} livre: {free_quote:.8f} | parte: {part_amount:.8f}")
+    print(f"[{datetime.utcnow().isoformat()}] Preço atual {symbol}: {current_price} | saldo {quote_asset} livre: {free_quote:.2f} | parte: {part_amount:.2f}")
 
     # quantos parts já estão abertos
     open_parts = get_open_buys_per_part(entries, symbol)
@@ -237,7 +239,7 @@ def run_once():
         if last_buy_price is None:
             should_buy = True
         else:
-            if current_price <= last_buy_price * (1 - BUY_DELTA):
+            if ((current_price <= last_buy_price * (1 - BUY_DELTA)) or (current_price >= last_buy_price * 1.01)):
                 should_buy = True
 
         if should_buy:

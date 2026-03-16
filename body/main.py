@@ -10,7 +10,7 @@ class App:
         print("Inicializando aplicação...")
         self.current_price = get_current_price()
 
-        #self.show_last_trades = show_last_trades()
+        self.show_last_trades = show_last_trades()
 
         self.show_balance = show_balance()
 
